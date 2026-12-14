@@ -57,7 +57,15 @@ internal fun artForProfile(profile: GhostProfile): DeviceArtKind {
     }
 }
 
-internal fun String.isolated(): String = "⁦$this⁩"
+internal fun String.isolated(): String = buildString {
+    append(ISOLATE_START)
+    append(this@isolated)
+    append(ISOLATE_END)
+}
+
+private const val ISOLATE_START = '\u2066'
+
+private const val ISOLATE_END = '\u2069'
 
 internal fun localDigits(text: String, arabic: Boolean): String {
     if (!arabic) return text
