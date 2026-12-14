@@ -41,7 +41,7 @@ class QuickPickTest {
 
     @Test
     fun ghostSitsAtTheStartWhenTheMicIsAtItsDefaultEnd() {
-        assertTrue(GhostSide.onLeft(-1f, rtl = false).not())
+        assertTrue(GhostSide.onLeft(-1f, rtl = false))
         assertTrue(GhostSide.onLeft(-1f, rtl = true).not())
     }
 
