@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic test</title>
+<style>
+body { background: #0e0e10; color: #ececee; font-family: sans-serif; padding: 20px; }
+button { background: #b3122e; color: #fff; border: 0; border-radius: 12px; padding: 14px 22px; font-size: 16px; margin-right: 10px; }
+button:disabled { background: #26262b; color: #8e8e96; }
+pre { background: #1a1a1d; border-radius: 12px; padding: 12px; white-space: pre-wrap; color: #b4b4ba; }
+audio { width: 100%; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h2>Mic test / اختبار المايك</h2>
+<p>1) Record / سجّل &nbsp; 2) tap the floating mic / اضغط الزر العائم &nbsp; 3) Stop / أوقف</p>
+<button id="rec">Record</button>
+<button id="stop" disabled>Stop</button>
+<pre id="log"></pre>
+<audio id="out" controls></audio>
+<script>
+var recorder = null;
+var parts = [];
+var logEl = document.getElementById('log');
+var rec = document.getElementById('rec');
+var stop = document.getElementById('stop');
+var out = document.getElementById('out');
+function log(text) { logEl.textContent += text + '\n'; }
+rec.onclick = function () {
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    var track = stream.getAudioTracks()[0];
+    log('stream ok, tracks: ' + stream.getAudioTracks().length + ', state: ' + track.readyState);
+    parts = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
+    recorder.onstop = function () {
+      var blob = new Blob(parts, { type: recorder.mimeType });
+      log('recorded ' + blob.size + ' bytes, ' + recorder.mimeType);
+      out.src = URL.createObjectURL(blob);
+      stream.getTracks().forEach(function (t) { t.stop(); });
+    };
+    recorder.start();
+    rec.disabled = true;
+    stop.disabled = false;
+    log('recording...');
+  }).catch(function (e) { log('error: ' + e.name); });
+};
+stop.onclick = function () {
+  recorder.stop();
+  rec.disabled = false;
+  stop.disabled = true;
+};
+</script>
+</body>
+</html>

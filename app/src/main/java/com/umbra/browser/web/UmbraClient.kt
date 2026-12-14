@@ -1,0 +1,113 @@
+package com.umbra.browser.web
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.webkit.HttpAuthHandler
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
+import com.umbra.browser.R
+import com.umbra.browser.sites.Site
+import java.io.ByteArrayInputStream
+
+internal class UmbraClient(
+    private val appContext: Context,
+    private val loader: WebViewAssetLoader,
+    var fallbackScript: String?,
+    private val site: Site,
+    private val onGone: () -> Unit,
+    private val onFailed: () -> Unit,
+    private val onVisible: () -> Unit,
+) : WebViewClient() {
+    private var fresh = true
+    private var lastFallback: String? = null
+    private val retry = LoadRetry()
+    private val bases = SiteFamily.bases(SiteFamily.hostOf(site.url), site.key)
+
+    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+        loader.shouldInterceptRequest(request.url)?.let { return it }
+        if (ProxyRoute.blocking()) return proxyDown(request)
+        GhostWorkers.intercept(request)?.let { return it }
+        val url = request.url
+        val accept = request.requestHeaders["Accept"]
+        val blocked = RequestFilter.blocks(url.host.orEmpty(), url.path.orEmpty(), accept, site.block)
+        return if (blocked) emptyResponse() else null
+    }
+
+    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+        val url = request.url
+        val web = url.scheme == "http" || url.scheme == "https"
+        if (!web) return swallow(view, request)
+        if (!request.isForMainFrame) return false
+        if (AppLinks.isStore(url.host.orEmpty(), url.path.orEmpty())) return true
+        return false
+    }
+
+    private fun swallow(view: WebView, request: WebResourceRequest): Boolean {
+        if (!request.isForMainFrame) return true
+        val target = AppLinks.fallback(request.url.toString()) ?: return true
+        if (target == lastFallback || !SiteFamily.allows(bases, SiteFamily.hostOf(target))) return true
+        lastFallback = target
+        view.post { if (view.isAttachedToWindow) view.loadUrl(target) }
+        return true
+    }
+
+    override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+        fallbackScript?.let { view.evaluateJavascript(it, null) }
+    }
+
+    override fun onReceivedHttpAuthRequest(view: WebView, handler: HttpAuthHandler, host: String, realm: String) {
+        if (!ProxyAuth.answer(view.context, host, handler)) super.onReceivedHttpAuthRequest(view, handler, host, realm)
+    }
+
+    override fun onPageCommitVisible(view: WebView, url: String?) {
+        retry.reset()
+        lastFallback = null
+        ProxyAuth.reset()
+        onVisible()
+    }
+
+    override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+        if (!request.isForMainFrame || error.errorCode == WebViewClient.ERROR_UNKNOWN) return
+        if (error.errorCode == WebViewClient.ERROR_UNSUPPORTED_SCHEME) return
+        if (error.errorCode !in RETRYABLE) return onFailed()
+        val delay = retry.next() ?: return onFailed()
+        val target = request.url.toString()
+        view.postDelayed({ if (view.isAttachedToWindow) view.loadUrl(target) }, delay)
+    }
+
+    override fun onPageFinished(view: WebView, url: String?) {
+        if (!fresh || url == "about:blank") return
+        fresh = false
+        view.clearHistory()
+    }
+
+    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+        onGone()
+        return true
+    }
+
+    private companion object {
+        const val PROXY_PAGE_HEAD = "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">" +
+            "<body style=\"background:#0e0e10;color:#ddd;font:16px sans-serif;padding:24px;line-height:1.6\">"
+        val RETRYABLE = setOf(
+            WebViewClient.ERROR_HOST_LOOKUP,
+            WebViewClient.ERROR_CONNECT,
+            WebViewClient.ERROR_TIMEOUT,
+            WebViewClient.ERROR_IO,
+        )
+    }
+
+    private fun proxyDown(request: WebResourceRequest): WebResourceResponse {
+        val text = android.text.TextUtils.htmlEncode(appContext.getString(if (VpnGuard.blocks()) R.string.vpn_blocked else R.string.proxy_blocked))
+        val page = if (request.isForMainFrame) PROXY_PAGE_HEAD + text else ""
+        return WebResourceResponse("text/html", "utf-8", 503, "Service Unavailable", emptyMap(), ByteArrayInputStream(page.toByteArray()))
+    }
+
+    private fun emptyResponse(): WebResourceResponse =
+        WebResourceResponse("text/plain", "utf-8", 204, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+}

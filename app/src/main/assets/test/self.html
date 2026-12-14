@@ -1,0 +1,252 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self check</title>
+<style>
+body { background: #0e0e10; color: #ececee; font-family: sans-serif; padding: 20px; }
+h2 { margin-top: 0; }
+h3 { margin: 22px 0 8px; font-size: 15px; color: #b4b4ba; }
+table { width: 100%; border-collapse: collapse; background: #1a1a1d; border-radius: 12px; overflow: hidden; }
+td { padding: 8px 10px; border-bottom: 1px solid #26262b; font-size: 13px; vertical-align: top; word-break: break-word; }
+td:first-child { color: #8e8e96; width: 38%; }
+td.bad { color: #ff8a8a; }
+.warn { background: #3a1a1f; border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 13px; color: #ffb4b4; }
+.note { background: #2a2a2e; border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 13px; color: #b4b4ba; }
+.ok { background: #16301f; border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 13px; color: #a6e3b4; }
+button { background: #b3122e; color: #fff; border: 0; border-radius: 12px; padding: 12px 20px; font-size: 15px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h2>Self check / الفحص الذاتي</h2>
+<p>What a site can read from this device, from the page and from a Worker, and where the values disagree.<br>ما يستطيع الموقع قراءته من هذا الجهاز، من الصفحة ومن Worker، وأين تتناقض القيم.</p>
+<div id="notes"></div>
+<h3>Page / الصفحة</h3>
+<table id="page"></table>
+<h3>Worker</h3>
+<table id="worker"></table>
+<h3>WebRTC</h3>
+<table id="rtc"></table>
+<h3>Lies / كشف الكذب</h3>
+<table id="lies"></table>
+<h3>Request headers / ترويسات الطلب</h3>
+<table id="headers"></table>
+<button id="again">Run again / أعد الفحص</button>
+<button id="hdr">Check headers / افحص الترويسات</button>
+<script src="self_shape.js"></script>
+<script src="self_lies.js"></script>
+<script>
+function esc(v) { return String(v).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+function fill(id, rows, bad) {
+  document.getElementById(id).innerHTML = rows.map(function (r) {
+    return '<tr><td>' + esc(r[0]) + '</td><td' + (bad && bad[r[0]] ? ' class="bad"' : '') + '>' + esc(r[1]) + '</td></tr>';
+  }).join('');
+}
+
+function gpu() {
+  try {
+    var gl = document.createElement('canvas').getContext('webgl');
+    var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    if (!ext) return { vendor: 'n/a', renderer: 'n/a' };
+    return { vendor: gl.getParameter(ext.UNMASKED_VENDOR_WEBGL), renderer: gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) };
+  } catch (e) { return { vendor: 'error', renderer: 'error' }; }
+}
+
+function pageInfo() {
+  var n = navigator;
+  var g = gpu();
+  var touchEvents = 'ontouchstart' in window || 'ontouchstart' in document || 'ontouchstart' in document.documentElement ||
+    'createTouch' in document || !('TouchEvent' in window);
+  try { document.createEvent('TouchEvent'); touchEvents = true; } catch (e) {}
+  return {
+    platform: n.platform,
+    agent: n.userAgent,
+    uaPlatform: n.userAgentData ? n.userAgentData.platform : 'n/a',
+    uaMobile: n.userAgentData ? String(n.userAgentData.mobile) : 'n/a',
+    cores: n.hardwareConcurrency,
+    memory: n.deviceMemory === undefined ? 'n/a' : n.deviceMemory,
+    language: n.language,
+    languages: (n.languages || []).join(', '),
+    zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    offset: new Date().getTimezoneOffset(),
+    screen: screen.width + ' x ' + screen.height,
+    avail: screen.availWidth + ' x ' + screen.availHeight,
+    inner: window.innerWidth + ' x ' + window.innerHeight,
+    ratio: window.devicePixelRatio,
+    depth: screen.colorDepth,
+    touchPoints: n.maxTouchPoints,
+    touchEvents: touchEvents,
+    coarse: matchMedia('(pointer: coarse)').matches,
+    gpuVendor: g.vendor,
+    gpuRenderer: g.renderer
+  };
+}
+
+function workerInfo() {
+  return new Promise(function (resolve) {
+    var code = 'var u = navigator.userAgentData;' +
+      'postMessage({ platform: navigator.platform, agent: navigator.userAgent, cores: navigator.hardwareConcurrency,' +
+      ' memory: navigator.deviceMemory === undefined ? "n/a" : navigator.deviceMemory,' +
+      ' language: navigator.language, uaPlatform: u ? u.platform : "n/a",' +
+      ' zone: Intl.DateTimeFormat().resolvedOptions().timeZone, offset: new Date().getTimezoneOffset(),' +
+      ' locale: Intl.DateTimeFormat().resolvedOptions().locale });';
+    var url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    var timer = setTimeout(function () { resolve(null); }, 3000);
+    try {
+      var w = new Worker(url);
+      w.onmessage = function (e) { clearTimeout(timer); w.terminate(); resolve(e.data); };
+      w.onerror = function () { clearTimeout(timer); resolve(null); };
+    } catch (e) { clearTimeout(timer); resolve(null); }
+  });
+}
+
+function rtcInfo() {
+  return new Promise(function (resolve) {
+    var found = [];
+    var done = false;
+    function finish() { if (!done) { done = true; resolve(found); } }
+    try {
+      var pc = new RTCPeerConnection({ iceServers: [] });
+      pc.createDataChannel('x');
+      pc.onicecandidate = function (e) {
+        if (!e.candidate) return finish();
+        found.push(e.candidate.candidate);
+      };
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(finish);
+      setTimeout(function () { pc.close(); finish(); }, 2500);
+    } catch (e) { finish(); }
+  });
+}
+
+function family(platform) {
+  if (/^Win/.test(platform)) return 'windows';
+  if (/^Mac/.test(platform)) return 'mac';
+  if (/armv|aarch|android/i.test(platform)) return 'android';
+  if (/^Linux/.test(platform)) return 'linux';
+  return 'other';
+}
+
+function agentFamily(agent) {
+  if (/Android/i.test(agent)) return 'android';
+  if (/Windows/i.test(agent)) return 'windows';
+  if (/Macintosh|Mac OS X/i.test(agent)) return 'mac';
+  if (/Linux|X11/i.test(agent)) return 'linux';
+  return 'other';
+}
+
+function uaFamily(name) {
+  var v = String(name).toLowerCase();
+  if (v === 'windows') return 'windows';
+  if (v === 'macos') return 'mac';
+  if (v === 'android') return 'android';
+  if (v === 'linux') return 'linux';
+  return 'other';
+}
+
+function gpuFamily(renderer) {
+  var v = String(renderer);
+  if (/Direct3D|D3D11/i.test(v)) return 'windows';
+  if (/Metal|Apple/i.test(v)) return 'mac';
+  if (/Adreno|Mali|PowerVR/i.test(v)) return 'android';
+  if (/Mesa|OpenGL/i.test(v)) return 'linux';
+  return 'other';
+}
+
+function check(p, w, candidates) {
+  var issues = [];
+  var bad = {};
+  var sys = family(p.platform);
+  var mobileSystem = sys === 'android';
+  function flag(key, text) { bad[key] = true; issues.push(text); }
+
+  var fromAgent = agentFamily(p.agent);
+  if (fromAgent !== 'other' && sys !== 'other' && fromAgent !== sys) {
+    flag('platform', 'navigator.platform says ' + sys + ' but the user agent says ' + fromAgent);
+  }
+  if (p.uaPlatform !== 'n/a' && uaFamily(p.uaPlatform) !== 'other' && uaFamily(p.uaPlatform) !== sys) {
+    flag('uaPlatform', 'Client Hints platform (' + p.uaPlatform + ') differs from navigator.platform');
+  }
+  if (!mobileSystem && (p.touchPoints > 0 || p.touchEvents || p.coarse)) {
+    flag('touchPoints', 'A ' + sys + ' system with a touch screen and a coarse pointer');
+  }
+  if (mobileSystem && p.touchPoints === 0) flag('touchPoints', 'An Android system with no touch points');
+  var g = gpuFamily(p.gpuRenderer);
+  if (g !== 'other' && sys !== 'other' && g !== sys) {
+    flag('gpuRenderer', 'The graphics card name belongs to ' + g + ', not ' + sys);
+  }
+  if (!mobileSystem && p.screen.split(' x ')[0] * 1 < 800) {
+    flag('screen', 'A ' + sys + ' system with a phone-sized screen');
+  }
+  if (/^ar/i.test(p.language) && /^(America|Europe|Asia\/(Tokyo|Shanghai|Seoul))/.test(p.zone)) {
+    flag('zone', 'Arabic language with the time zone ' + p.zone);
+  }
+  if (w) {
+    [['platform', 'platform'], ['cores', 'cores'], ['memory', 'memory'], ['language', 'language'], ['uaPlatform', 'uaPlatform'], ['zone', 'zone'], ['offset', 'offset']].forEach(function (pair) {
+      if (String(p[pair[0]]) !== String(w[pair[1]])) flag(pair[0], 'The page says ' + pair[0] + ' = ' + p[pair[0]] + ' but a Worker says ' + w[pair[1]]);
+    });
+  }
+  var local = candidates.filter(function (c) {
+    var parts = c.split(' ');
+    return parts[7] === 'host' && !/\.local$/i.test(parts[4] || '');
+  });
+  if (w && String(w.locale).split('-')[0] !== String(p.language).split('-')[0]) issues.push('A Worker formats with ' + w.locale + ' but the page language is ' + p.language);
+  if (local.length) issues.push('WebRTC exposes a local address: ' + local.length + ' candidate(s)');
+  return { issues: issues, bad: bad };
+}
+
+function run() {
+  document.body.removeAttribute('data-done');
+  document.getElementById('notes').innerHTML = '';
+  var p = pageInfo();
+  fill('page', [
+    ['platform', p.platform], ['agent', p.agent], ['uaPlatform', p.uaPlatform], ['uaMobile', p.uaMobile],
+    ['cores', p.cores], ['memory', p.memory], ['language', p.language], ['languages', p.languages],
+    ['zone', p.zone], ['offset', p.offset], ['screen', p.screen], ['avail', p.avail], ['inner', p.inner],
+    ['ratio', p.ratio], ['depth', p.depth], ['touchPoints', p.touchPoints], ['touchEvents', p.touchEvents],
+    ['coarse pointer', p.coarse], ['gpuVendor', p.gpuVendor], ['gpuRenderer', p.gpuRenderer]
+  ]);
+  Promise.all([workerInfo(), rtcInfo()]).then(function (r) {
+    var w = r[0];
+    var candidates = r[1];
+    var result = check(p, w, candidates);
+    fill('worker', w ? [
+      ['platform', w.platform], ['agent', w.agent], ['uaPlatform', w.uaPlatform],
+      ['cores', w.cores], ['memory', w.memory], ['language', w.language], ['zone', w.zone], ['offset', w.offset], ['locale', w.locale]
+    ] : [['Worker', 'could not start (blocked or timed out)']]);
+    fill('rtc', candidates.length ? candidates.map(function (c, i) { return ['candidate ' + (i + 1), c]; }) : [['candidates', 'none']]);
+    fill('page', [
+      ['platform', p.platform], ['agent', p.agent], ['uaPlatform', p.uaPlatform], ['uaMobile', p.uaMobile],
+      ['cores', p.cores], ['memory', p.memory], ['language', p.language], ['languages', p.languages],
+      ['zone', p.zone], ['offset', p.offset], ['screen', p.screen], ['avail', p.avail], ['inner', p.inner],
+      ['ratio', p.ratio], ['depth', p.depth], ['touchPoints', p.touchPoints], ['touchEvents', p.touchEvents],
+      ['coarse pointer', p.coarse], ['gpuVendor', p.gpuVendor], ['gpuRenderer', p.gpuRenderer]
+    ], result.bad);
+    return window.MxLies.run().then(function (lies) {
+      fill('lies', lies.rows, lies.bad);
+      var issues = result.issues.concat(lies.issues);
+      var box = document.getElementById('notes');
+      box.innerHTML = (issues.length
+        ? issues.map(function (t) { return '<div class="warn">' + esc(t) + '</div>'; }).join('')
+        : '<div class="ok">No contradictions found / لم يُعثر على تناقض</div>') +
+        lies.warns.map(function (t) { return '<div class="note">' + esc(t) + '</div>'; }).join('');
+      document.body.setAttribute('data-done', '1');
+    });
+  });
+}
+
+function headerCheck() {
+  window.MxLies.headers().then(function (r) {
+    fill('headers', r.rows, r.bad);
+    var box = document.getElementById('notes');
+    box.insertAdjacentHTML('beforeend', r.issues.map(function (t) { return '<div class="warn">' + esc(t) + '</div>'; }).join(''));
+  });
+}
+
+document.getElementById('again').onclick = run;
+document.getElementById('hdr').onclick = headerCheck;
+run();
+</script>
+</body>
+</html>

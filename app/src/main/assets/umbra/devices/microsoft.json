@@ -1,0 +1,55 @@
+{
+  "format": "umbra-devices",
+  "version": 1,
+  "brand": "Microsoft",
+  "devices": [
+    {
+      "id": "microsoft_surface_laptop_studio_2",
+      "model": "Surface Laptop Studio 2",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-13700H",
+      "platform": "Win32",
+      "cores": [20],
+      "memory": [8.0],
+      "screens": [{"width": 1200, "height": 800, "ratio": 2.0}, {"width": 1600, "height": 1067, "ratio": 1.5}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "microsoft_surface_pro_9",
+      "model": "Surface Pro 9",
+      "tier": "pro",
+      "kind": "tablet",
+      "cpu": "Core i7-1255U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1440, "height": 960, "ratio": 2.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "microsoft_surface_laptop_5_13",
+      "model": "Surface Laptop 5 13.5",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-1255U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1504, "height": 1003, "ratio": 1.5}, {"width": 1128, "height": 752, "ratio": 2.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "microsoft_surface_laptop_go_3",
+      "model": "Surface Laptop Go 3",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1235U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1024, "height": 683, "ratio": 1.5}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}

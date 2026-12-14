@@ -1,0 +1,127 @@
+{
+  "format": "umbra-devices",
+  "version": 1,
+  "brand": "HP",
+  "devices": [
+    {
+      "id": "hp_elitebook_840_g10",
+      "model": "EliteBook 840 G10",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-1355U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_elitebook_865_g10",
+      "model": "EliteBook 865 G10",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Ryzen 7 PRO 7840U",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 780M Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_zbook_firefly_14_g10",
+      "model": "ZBook Firefly 14 G10",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-1355U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA RTX A500 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_zbook_studio_16_g10",
+      "model": "ZBook Studio 16 G10",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-13700H",
+      "platform": "Win32",
+      "cores": [20],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_zbook_fury_16_g10",
+      "model": "ZBook Fury 16 G10",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i9-13950HX",
+      "platform": "Win32",
+      "cores": [32],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA RTX 3500 Ada Generation Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_z2_tower_g9",
+      "model": "Z2 Tower G9",
+      "tier": "pro",
+      "kind": "desktop",
+      "cpu": "Core i7-13700K",
+      "platform": "Win32",
+      "cores": [24],
+      "memory": [8.0],
+      "screens": [{"width": 2560, "height": 1440, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA RTX A4000 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_pavilion_15_eg3",
+      "model": "Pavilion 15 (eg3)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1335U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}, {"width": 1536, "height": 864, "ratio": 1.25}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_probook_450_g10",
+      "model": "ProBook 450 G10",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1335U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_victus_16",
+      "model": "Victus 16",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Ryzen 7 7840HS",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "hp_elitedesk_800_g9_mini",
+      "model": "EliteDesk 800 G9 Mini",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Core i5-12500T",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}

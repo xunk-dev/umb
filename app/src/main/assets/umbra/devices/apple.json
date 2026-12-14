@@ -1,0 +1,115 @@
+{
+  "format": "umbra-devices",
+  "version": 1,
+  "brand": "Apple",
+  "devices": [
+    {
+      "id": "apple_macbook_air_13_m1",
+      "model": "MacBook Air 13 (M1)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Apple M1",
+      "platform": "MacIntel",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 1440, "height": 900, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+    },
+    {
+      "id": "apple_macbook_air_13_m2",
+      "model": "MacBook Air 13 (M2)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Apple M2",
+      "platform": "MacIntel",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 1470, "height": 956, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+    },
+    {
+      "id": "apple_macbook_air_15_m3",
+      "model": "MacBook Air 15 (M3)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Apple M3",
+      "platform": "MacIntel",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 1710, "height": 1107, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+    },
+    {
+      "id": "apple_imac_24_m3",
+      "model": "iMac 24 (M3)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Apple M3",
+      "platform": "MacIntel",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 2240, "height": 1260, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+    },
+    {
+      "id": "apple_mac_mini_m2",
+      "model": "Mac mini (M2)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Apple M2",
+      "platform": "MacIntel",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 2.0}, {"width": 2560, "height": 1440, "ratio": 1.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+    },
+    {
+      "id": "apple_macbook_pro_14_m3_pro",
+      "model": "MacBook Pro 14 (M3 Pro)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Apple M3 Pro",
+      "platform": "MacIntel",
+      "cores": [11, 12],
+      "memory": [8.0],
+      "screens": [{"width": 1512, "height": 982, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)"
+    },
+    {
+      "id": "apple_macbook_pro_14_m4_pro",
+      "model": "MacBook Pro 14 (M4 Pro)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Apple M4 Pro",
+      "platform": "MacIntel",
+      "cores": [12, 14],
+      "memory": [8.0],
+      "screens": [{"width": 1512, "height": 982, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)"
+    },
+    {
+      "id": "apple_macbook_pro_16_m3_max",
+      "model": "MacBook Pro 16 (M3 Max)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Apple M3 Max",
+      "platform": "MacIntel",
+      "cores": [14, 16],
+      "memory": [8.0],
+      "screens": [{"width": 1728, "height": 1117, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+    },
+    {
+      "id": "apple_mac_studio_m2_ultra",
+      "model": "Mac Studio (M2 Ultra)",
+      "tier": "pro",
+      "kind": "desktop",
+      "cpu": "Apple M2 Ultra",
+      "platform": "MacIntel",
+      "cores": [24],
+      "memory": [8.0],
+      "screens": [{"width": 2560, "height": 1440, "ratio": 2.0}],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Ultra, Unspecified Version)"
+    }
+  ]
+}

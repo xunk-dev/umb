@@ -1,0 +1,79 @@
+{
+  "format": "umbra-devices",
+  "version": 1,
+  "brand": "ASUS",
+  "devices": [
+    {
+      "id": "asus_zenbook_14_oled_ux3405",
+      "model": "Zenbook 14 OLED (UX3405)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core Ultra 7 155H",
+      "platform": "Win32",
+      "cores": [22],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1200, "ratio": 1.5}],
+      "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "asus_proart_16_h7604",
+      "model": "ProArt Studiobook 16 (H7604)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i9-13980HX",
+      "platform": "Win32",
+      "cores": [32],
+      "memory": [8.0],
+      "screens": [{"width": 1600, "height": 1000, "ratio": 2.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "asus_expertbook_b5_b5404",
+      "model": "ExpertBook B5 (B5404)",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i7-1360P",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1536, "height": 960, "ratio": 1.25}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "asus_rog_zephyrus_g14",
+      "model": "ROG Zephyrus G14",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Ryzen 9 7940HS",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1707, "height": 1067, "ratio": 1.5}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "asus_tuf_gaming_f15",
+      "model": "TUF Gaming F15",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-12500H",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "asus_vivobook_15_x1504",
+      "model": "Vivobook 15 (X1504)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1235U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [4.0, 8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}
