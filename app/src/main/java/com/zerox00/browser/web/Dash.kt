@@ -55,8 +55,8 @@ internal object Dash {
         val templates = listOf(rep.node, rep.set, rep.period).mapNotNull { it.kids("SegmentTemplate").firstOrNull() }
         if (templates.isNotEmpty()) return template(root, rep, templates, base, live)
         val list = rep.node.kids("SegmentList").firstOrNull() ?: rep.set.kids("SegmentList").firstOrNull()
-        if (list == null) return Media(listOf(Part(0, base.toString())), 4, null, true, false, true)
-        val parts = list.kids("SegmentURL").mapIndexed { i, item -> Part(i.toLong(), URL(base, item.getAttribute("media")).toString()) }
+        if (list == null) return Media(listOf(Segment(0, base.toString())), 4, null, true, false, true)
+        val parts = list.kids("SegmentURL").mapIndexed { i, item -> Segment(i.toLong(), URL(base, item.getAttribute("media")).toString()) }
         val header = list.kids("Initialization").firstOrNull()?.let { URL(base, it.getAttribute("sourceURL")).toString() }
         return Media(parts, 4, header, !live, live || list.kids("SegmentURL").any { it.hasAttribute("mediaRange") })
     }
@@ -77,7 +77,7 @@ internal object Dash {
         val start = attr("startNumber")?.toLongOrNull() ?: 1
         val header = attr("initialization")?.let { fill(it, start, 0) }
         val timeline = templates.firstNotNullOfOrNull { it.kids("SegmentTimeline").firstOrNull() }
-        val parts = ArrayList<Part>()
+        val parts = ArrayList<Segment>()
         var seconds = 4
         if (timeline != null) {
             var time = 0L
@@ -86,14 +86,14 @@ internal object Dash {
                 val length = s.getAttribute("d").toLong()
                 seconds = ceil(length / scale).toInt()
                 repeat(1 + (s.getAttribute("r").toIntOrNull() ?: 0).coerceIn(0, 100000)) {
-                    parts += Part(time, fill(media, start + parts.size, time))
+                    parts += Segment(time, fill(media, start + parts.size, time))
                     time += length
                 }
             }
         } else if (!live) {
             val length = (attr("duration")?.toDoubleOrNull() ?: return Media(emptyList(), 4, null, true, true)) / scale
             val count = ceil(total(root.getAttribute("mediaPresentationDuration")) / length).toInt()
-            for (i in 0 until count) parts += Part(start + i, fill(media, start + i, 0))
+            for (i in 0 until count) parts += Segment(start + i, fill(media, start + i, 0))
         }
         return Media(parts, seconds, header, !live, parts.isEmpty())
     }

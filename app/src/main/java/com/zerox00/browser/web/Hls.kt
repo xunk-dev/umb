@@ -4,9 +4,9 @@ import java.net.URL
 
 internal data class Track(val url: String, val rep: String? = null)
 
-internal class Part(val id: Long, val url: String)
+internal class Segment(val id: Long, val url: String)
 
-internal class Media(val parts: List<Part>, val seconds: Int, val header: String?, val ended: Boolean, val locked: Boolean, val whole: Boolean = false)
+internal class Media(val parts: List<Segment>, val seconds: Int, val header: String?, val ended: Boolean, val locked: Boolean, val whole: Boolean = false)
 
 internal object Hls {
     private val URI = Regex("URI=\"([^\"]+)\"")
@@ -35,7 +35,7 @@ internal object Hls {
         fun full(path: String) = URL(URL(base), path).toString()
         val first = value("#EXT-X-MEDIA-SEQUENCE:")?.toLongOrNull() ?: 0
         return Media(
-            parts = lines.filterNot { it.startsWith("#") }.mapIndexed { i, path -> Part(first + i, full(path)) },
+            parts = lines.filterNot { it.startsWith("#") }.mapIndexed { i, path -> Segment(first + i, full(path)) },
             seconds = value("#EXT-X-TARGETDURATION:")?.toIntOrNull() ?: 4,
             header = value("#EXT-X-MAP:")?.let { URI.find(it)?.groupValues?.get(1) }?.let { full(it) },
             ended = "#EXT-X-ENDLIST" in lines,
