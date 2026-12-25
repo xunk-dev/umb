@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -116,10 +117,11 @@ private fun BoxScope.PageView(controller: BrowserController, site: Site, startUr
 @Composable
 private fun PlayingToast(state: MicState) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     LaunchedEffect(state) {
         if (state != MicState.PLAYING) return@LaunchedEffect
         val name = SoundStore(context.applicationContext).active()?.name ?: return@LaunchedEffect
-        Toast.makeText(context, context.getString(R.string.sound_playing, name), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, resources.getString(R.string.sound_playing, name), Toast.LENGTH_SHORT).show()
     }
 }
 
