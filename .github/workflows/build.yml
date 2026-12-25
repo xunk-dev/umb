@@ -42,7 +42,8 @@ jobs:
         run: bash scripts/gradle-retry.sh :app:lintRelease --no-daemon
       - name: Show lint report
         if: failure()
-        run: cat app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt 2>/dev/null | grep -A3 ': Error:' || true
+        run: |
+          cat app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt 2>/dev/null | grep -A3 ': Error:' || true
       - name: Unit tests
         run: bash scripts/gradle-retry.sh :designsystem:testDebugUnitTest :app:testDebugUnitTest --no-daemon
       - name: Prepare release signing key
