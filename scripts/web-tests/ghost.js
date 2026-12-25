@@ -82,6 +82,7 @@ async function testSelf(browser, mode) {
   const r = await selfRun(page);
   check(mode + ': self check finds no contradictions', r.ok && r.warn.length === 0, { warn: r.warn, errors });
   check(mode + ': lies table lists the canvas and iframe checks', /canvas reads/.test(r.lies) && /iframe \(srcdoc\)/.test(r.lies), r.lies);
+  await page.evaluate(() => { RTCPeerConnection.prototype.createOffer = () => Promise.reject(new Error('offline')); });
   await page.click('[data-x="server"]');
   await page.waitForFunction(() => /203\.0\.113\.9/.test(document.getElementById('x-server').innerText));
   const bad = await page.evaluate(() => document.querySelectorAll('#x-server .alert').length);

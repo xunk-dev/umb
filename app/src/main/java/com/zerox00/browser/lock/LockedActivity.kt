@@ -1,5 +1,6 @@
 package com.zerox00.browser.lock
 
+import android.annotation.SuppressLint
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 
@@ -25,6 +26,7 @@ open class LockedActivity : ComponentActivity() {
         super.onStop()
     }
 
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean =
         (LockGate.locked && event.keyCode !in PASSED_KEYS) || super.dispatchKeyEvent(event)
 }
