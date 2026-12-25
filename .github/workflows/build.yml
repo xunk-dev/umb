@@ -1,0 +1,75 @@
+name: Build
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_VERSION: 1.63.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run page script tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: bash scripts/run-web-tests.sh
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ADAPTERS_PUBLIC_KEY: ${{ vars.ADAPTERS_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-build
+      - name: Check lines, comments, binaries, functions, strings and permissions
+        run: |
+          bash scripts/check-all.sh
+      - name: Merge manifests
+        run: bash scripts/gradle-retry.sh :app:processDebugMainManifest :app:processReleaseMainManifest --no-daemon
+      - name: Check merged manifest
+        run: bash scripts/check-merged-manifest.sh
+      - name: Lint
+        run: bash scripts/gradle-retry.sh :app:lintRelease --no-daemon
+      - name: Unit tests
+        run: bash scripts/gradle-retry.sh :designsystem:testDebugUnitTest :app:testDebugUnitTest --no-daemon
+      - name: Prepare release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$SECRET_KEYSTORE_PASSWORD" ] && [ -n "$SECRET_KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
+            echo "KEYSTORE_PASSWORD=$SECRET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=${SECRET_KEY_ALIAS:-zerox}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secrets set, this APK is signed with a throwaway one-day key and cannot be installed over a build signed with a different key. Run the keystore workflow and add KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD."
+            PASS=$(openssl rand -hex 16)
+            keytool -genkeypair -storetype PKCS12 -keystore app/release.keystore -alias zerox -keyalg RSA -keysize 2048 -validity 1 -storepass "$PASS" -keypass "$PASS" -dname "CN=0x00 CI" > /dev/null
+            echo "::add-mask::$PASS"
+            echo "KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=zerox" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          fi
+      - name: Assemble release
+        run: bash scripts/gradle-retry.sh :app:assembleRelease --no-daemon
+      - name: Check release APK alignment
+        run: |
+          for apk in app/build/outputs/apk/release/*.apk; do
+            bash scripts/check-alignment.sh "$apk"
+          done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: apk-release
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

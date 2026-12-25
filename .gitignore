@@ -1,0 +1,16 @@
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.enc
+local.properties
+secrets.properties
+build/
+.gradle/
+.kotlin/
+.idea/
+*.apk
+*.aab
+.cxx/
+__pycache__/

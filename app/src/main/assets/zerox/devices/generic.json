@@ -1,0 +1,115 @@
+{
+  "format": "0x00-devices",
+  "version": 1,
+  "brand": "Generic",
+  "devices": [
+    {
+      "id": "generic_workstation_i9_4080",
+      "model": "Workstation (Core i9-13900K, RTX 4080)",
+      "tier": "pro",
+      "kind": "desktop",
+      "cpu": "Core i9-13900K",
+      "platform": "Win32",
+      "cores": [32],
+      "memory": [8.0],
+      "screens": [{"width": 2560, "height": 1440, "ratio": 1.0}, {"width": 3840, "height": 2160, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_gaming_r9_4090",
+      "model": "Gaming PC (Ryzen 9 7950X, RTX 4090)",
+      "tier": "pro",
+      "kind": "desktop",
+      "cpu": "Ryzen 9 7950X",
+      "platform": "Win32",
+      "cores": [32],
+      "memory": [8.0],
+      "screens": [{"width": 2560, "height": 1440, "ratio": 1.5}, {"width": 2560, "height": 1440, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_gaming_r5_3060",
+      "model": "Gaming PC (Ryzen 5 5600, RTX 3060)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Ryzen 5 5600",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}, {"width": 2560, "height": 1440, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_gaming_i5_6600xt",
+      "model": "Gaming PC (Core i5-12400F, RX 6600 XT)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Core i5-12400F",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}, {"width": 2560, "height": 1440, "ratio": 1.0}],
+      "gpu": "ANGLE (AMD, AMD Radeon RX 6600 XT Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_office_i5_12400",
+      "model": "Office PC (Core i5-12400)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Core i5-12400",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 730 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_budget_laptop_r5",
+      "model": "Budget laptop (Ryzen 5 5500U)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Ryzen 5 5500U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [4.0, 8.0],
+      "screens": [{"width": 1366, "height": 768, "ratio": 1.0}, {"width": 1536, "height": 864, "ratio": 1.25}],
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_old_laptop_uhd620",
+      "model": "Older laptop (Core i5-8250U)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-8250U",
+      "platform": "Win32",
+      "cores": [8],
+      "memory": [4.0, 8.0],
+      "screens": [{"width": 1366, "height": 768, "ratio": 1.0}, {"width": 1536, "height": 864, "ratio": 1.25}],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "generic_linux_mini_pc",
+      "model": "Linux mini PC (Ryzen 5 PRO 4650G)",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Ryzen 5 PRO 4650G",
+      "platform": "Linux x86_64",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (AMD, AMD Radeon Graphics (renoir, LLVM 15.0.7, DRM 3.49), OpenGL 4.6)"
+    },
+    {
+      "id": "generic_linux_laptop_uhd620",
+      "model": "Linux laptop (Core i5-8250U)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-8250U",
+      "platform": "Linux x86_64",
+      "cores": [8],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}, {"width": 1366, "height": 768, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL 4.6)"
+    }
+  ]
+}

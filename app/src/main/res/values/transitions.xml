@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Transitions.Browser" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
+    <style name="Transitions.Main" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/surface_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/surface_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/dive_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/lift_away</item>
+    </style>
+    <style name="Transitions.Still" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
+</resources>
