@@ -1,0 +1,79 @@
+{
+  "format": "0x00-devices",
+  "version": 1,
+  "brand": "Acer",
+  "devices": [
+    {
+      "id": "acer_predator_helios_16",
+      "model": "Predator Helios 16",
+      "tier": "pro",
+      "kind": "laptop",
+      "cpu": "Core i9-13900HX",
+      "platform": "Win32",
+      "cores": [32],
+      "memory": [8.0],
+      "screens": [{"width": 1707, "height": 1067, "ratio": 1.5}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "acer_travelmate_p2_tmp214",
+      "model": "TravelMate P2 (TMP214)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1335U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "acer_swift_3_sf314",
+      "model": "Swift 3 (SF314)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1240P",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1504, "height": 1003, "ratio": 1.5}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "acer_aspire_5_a515",
+      "model": "Aspire 5 (A515)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-1235U",
+      "platform": "Win32",
+      "cores": [12],
+      "memory": [4.0, 8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "acer_nitro_5_an515",
+      "model": "Nitro 5 (AN515)",
+      "tier": "mid",
+      "kind": "laptop",
+      "cpu": "Core i5-12500H",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Ti Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "id": "acer_aspire_tc_1780",
+      "model": "Aspire TC-1780",
+      "tier": "mid",
+      "kind": "desktop",
+      "cpu": "Core i5-13400",
+      "platform": "Win32",
+      "cores": [16],
+      "memory": [8.0],
+      "screens": [{"width": 1920, "height": 1080, "ratio": 1.0}],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 730 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}
