@@ -21,6 +21,7 @@ import com.zerox00.browser.designsystem.theme.AppType
 import com.zerox00.browser.designsystem.theme.Theme
 import com.zerox00.browser.ghost.GhostStore
 import com.zerox00.browser.sites.Site
+import com.zerox00.browser.sites.mode
 
 @Composable
 internal fun TraceSheet(controller: BrowserController, site: Site, onClose: () -> Unit) {
@@ -62,7 +63,7 @@ private fun hints(kinds: Set<TraceKind>): List<Int> {
 private fun header(context: Context, site: Site, safe: Boolean): String {
     val web = WebViewCompat.getCurrentWebViewPackage(context)?.versionName
     val ghost = GhostStore(context).loadFor(site.key).on
-    return "site=${site.key} webview=$web agent=${site.agent} ghost=$ghost " +
+    return "site=${site.key} webview=$web agent=${site.mode} ghost=$ghost " +
         "stealth=${Stealth.enabled(context, site.key)} proxy=${ProxyRoute.wanted()} safe=$safe\n" +
         "ua=${WebSetup.agentFor(context, site)}"
 }

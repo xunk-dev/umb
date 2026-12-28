@@ -19,6 +19,7 @@ import com.zerox00.browser.ghost.GhostHints
 import com.zerox00.browser.ghost.GhostStore
 import com.zerox00.browser.sites.AgentKind
 import com.zerox00.browser.sites.Site
+import com.zerox00.browser.sites.mode
 
 internal object WebSetup {
     private val clients = java.util.WeakHashMap<WebView, ZeroClient>()
@@ -133,7 +134,7 @@ internal object WebSetup {
         return GhostHints.forAgent(agent)
     }
 
-    private fun agentOf(context: Context, site: Site): String = when (site.agent) {
+    private fun agentOf(context: Context, site: Site): String = when (site.mode) {
         AgentKind.DESKTOP -> DESKTOP_AGENT.replace(GhostHints.PLACEHOLDER, "${GhostWeb.chromeMajor(context)}.0.0.0")
         AgentKind.CUSTOM -> site.customAgent.ifBlank { mobileAgent(context) }
         AgentKind.MOBILE -> mobileAgent(context)

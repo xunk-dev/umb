@@ -10,6 +10,7 @@ import com.zerox00.browser.ghost.GhostSiteProfile
 import com.zerox00.browser.ghost.agentFamilyOf
 import com.zerox00.browser.sites.AgentKind
 import com.zerox00.browser.sites.Site
+import com.zerox00.browser.sites.mode
 
 internal data class SiteLook(val art: DeviceArtKind, val title: String, val specs: String)
 
@@ -20,7 +21,7 @@ internal fun siteLook(site: Site, profile: GhostProfile): SiteLook {
     if (shown.platform.isNotEmpty()) return SiteLook(artForProfile(shown), lookTitle(shown), specs)
     val custom = site.agent == AgentKind.CUSTOM && site.customAgent.isNotBlank()
     val agent = shown.agent.ifEmpty { if (custom) site.customAgent else "" }
-    val desktop = agent.isEmpty() && site.agent == AgentKind.DESKTOP
+    val desktop = agent.isEmpty() && site.mode == AgentKind.DESKTOP
     val fallback = when {
         agent.isNotEmpty() -> R.string.ghost_site_custom_agent
         desktop -> R.string.ghost_site_desktop_browser

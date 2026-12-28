@@ -1,3 +1,7 @@
+## WhatsApp mode
+
+- web.whatsapp.com opens with the desktop identity even when the site is set to phone, because it redirects phones to a page without chats. A custom identity and Ghost are still respected. Tests: SiteNeedsTest. Not compiled for Android.
+
 ## Desktop mode consistency
 
 - The desktop screen, matchMedia and platform overrides now wrap the native functions, so names and wrong-receiver errors match. Hash routes reset the fitted width. Tests: desktop-consistency.js, page-fit.js.
